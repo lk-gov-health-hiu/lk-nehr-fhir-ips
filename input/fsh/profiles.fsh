@@ -60,6 +60,17 @@ Description: "Represents the current facility at which the patient is receiving 
 * location.location 1..1
 * participant 1..*
 * participant.individual 1..1
+* basedOn 0..* MS
+* basedOn ^short = "For a transfer: the TransferServiceRequest that led to this admission"
+* hospitalization 0..1 MS
+* hospitalization.origin 0..1 MS
+* hospitalization.origin ^short = "For a transfer: the sending hospital"
+* hospitalization.admitSource 0..1 MS
+* hospitalization.admitSource ^short = "For a transfer: hosp-trans"
+* hospitalization.dischargeDisposition 0..1 MS
+* hospitalization.dischargeDisposition ^short = "For a transfer: other-hcf"
+* hospitalization.destination 0..1 MS
+* hospitalization.destination ^short = "For a transfer: the receiving hospital"
 
 Profile: ProvidersLocation
 Parent: Location
@@ -477,6 +488,12 @@ Description: "Is primarily used to track the progress of a patient's referral."
 * for only Reference(IPSPatient)
 * focus 1..1
 * focus only Reference(GeneralReferralServiceRequest)
+* owner 0..1 MS
+* owner only Reference(ServiceProvider)
+* owner ^short = "The institution that must act on the referral"
+* statusReason 0..1 MS
+* statusReason from VSTransferRejectionReason (extensible)
+* businessStatus 0..1 MS
 * priority 0..1 MS
 * priority ^definition =
     "reason(s) why this should be supported."
@@ -516,6 +533,14 @@ Description: "Used to initiate a request for a referral."
 * code = $SCT#3457005
 * code.text = "Patient referral"
 * occurrenceDateTime 1..1
+* category 0..1 MS
+* category from VSReferralCategory (extensible)
+* category ^short = "referral | back-referral (use TransferServiceRequest for an inpatient transfer)"
+* performer 0..1 MS
+* performer only Reference(ServiceProvider)
+* performer ^short = "The institution that receives the referral"
+* performerType 0..1 MS
+* performerType ^short = "The specialty or clinic that receives the referral"
 * subject only Reference(IPSPatient)
 * encounter only Reference(TargetFacilityEncounter)
 
